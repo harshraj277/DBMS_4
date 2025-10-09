@@ -1,0 +1,154 @@
+Microsoft Windows [Version 10.0.19045.6093]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Program Files\MySQL\MySQL Server 8.0\bin>mysql -h localhost -u root -p
+Enter password: ****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 9
+Server version: 8.0.42 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> create database demo123;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> use demo123;
+Database changed
+mysql> create table student(rollno int primary key,name varchar(20),class varchar(10));
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql> create table fees(tid int primary key,rollno int ,feesamt float,pdate date);
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> insert into student values(101,'harsh','TE');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into student values(102,'vedant','TE');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into student values(103,'krish','TE');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into student values(104,'sahil','SE');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into student values(105,'prath','SE');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into fees values(1000,101,75000,'13-04-25');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into fees values(1001,102,60000,'13-04-25');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into fees values(1003,103,30000,'23-04-25');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> desc fees;
++---------+-------+------+-----+---------+-------+
+| Field   | Type  | Null | Key | Default | Extra |
++---------+-------+------+-----+---------+-------+
+| tid     | int   | NO   | PRI | NULL    |       |
+| rollno  | int   | YES  |     | NULL    |       |
+| feesamt | float | YES  |     | NULL    |       |
+| pdate   | date  | YES  |     | NULL    |       |
++---------+-------+------+-----+---------+-------+
+4 rows in set (0.01 sec)
+
+mysql> insert into fees(tid,feesamt,pdate) values(1001,60000,'21-7-25');
+ERROR 1062 (23000): Duplicate entry '1001' for key 'fees.PRIMARY'
+mysql> insert into fees(tid,feesamt,pdate) values(1002,60000,'21-7-25');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into fees(tid,feesamt,pdate) values(1003,50000,'27-7-25');
+ERROR 1062 (23000): Duplicate entry '1003' for key 'fees.PRIMARY'
+mysql> insert into fees(tid,feesamt,pdate) values(1004,50000,'27-7-25');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select name,class,feesamt,pdate from student inner join fees on student.rollno=fees.rollno;
++-------+-------+---------+------------+
+| name  | class | feesamt | pdate      |
++-------+-------+---------+------------+
+| harsh | TE    |   75000 | 2013-04-25 |
+| vedant| TE    |   60000 | 2013-04-25 |
+| krish | TE    |   30000 | 2023-04-25 |
++-------+-------+---------+------------+
+3 rows in set (0.00 sec)
+
+mysql> select * from fees;
++------+--------+---------+------------+
+| tid  | rollno | feesamt | pdate      |
++------+--------+---------+------------+
+| 1000 |    101 |   75000 | 2013-04-25 |
+| 1001 |    102 |   60000 | 2013-04-25 |
+| 1002 |   NULL |   60000 | 2021-07-25 |
+| 1003 |    103 |   30000 | 2023-04-25 |
+| 1004 |   NULL |   50000 | 2027-07-25 |
++------+--------+---------+------------+
+5 rows in set (0.00 sec)
+
+mysql> select * from student;
++--------+------------+-------+
+| rollno | name       | class |
++--------+------------+-------+
+|    101 | harsh      | TE    |
+|    102 | vedant     | TE    |
+|    103 | krish      | TE    |
+|    104 | sahil      | SE    |
+|    105 | prath      | SE    |
++--------+------------+-------+
+5 rows in set (0.00 sec)
+
+mysql> select name,class,feesamt,pdate from student inner join fees on student.rollno=fees.rollno;
++-------+-------+---------+------------+
+| name  | class | feesamt | pdate      |
++-------+-------+---------+------------+
+| harsh | TE    |   75000 | 2013-04-25 |
+| vedant| TE    |   60000 | 2013-04-25 |
+| krish | TE    |   30000 | 2023-04-25 |
++-------+-------+---------+------------+
+3 rows in set (0.00 sec)
+
+mysql> select name,class,feesamt,pdate from student left join fees on student.rollno=fees.rollno;
++------------+-------+---------+------------+
+| name       | class | feesamt | pdate      |
++------------+-------+---------+------------+
+| harsh      | TE    |   75000 | 2013-04-25 |
+| vedant     | TE    |   60000 | 2013-04-25 |
+| krish      | TE    |   30000 | 2023-04-25 |
+| sahil      | SE    |    NULL | NULL       |
+| prath      | SE    |    NULL | NULL       |
++------------+-------+---------+------------+
+5 rows in set (0.00 sec)
+
+mysql> select name,class,feesamt,pdate from student right join fees on student.rollno=fees.rollno;
++-------+-------+---------+------------+
+| name  | class | feesamt | pdate      |
++-------+-------+---------+------------+
+| harsh | TE    |   75000 | 2013-04-25 |
+| vedant| TE    |   60000 | 2013-04-25 |
+| NULL  | NULL  |   60000 | 2021-07-25 |
+| krish | TE    |   30000 | 2023-04-25 |
+| NULL  | NULL  |   50000 | 2027-07-25 |
++-------+-------+---------+------------+
+5 rows in set (0.00 sec)
+
+mysql> select name from student where rollno in(select roll no from fees where feesamt>45000);
+ERROR 1054 (42S22): Unknown column 'roll' in 'field list'
+mysql> select name from student where rollno in(select rollno from fees where feesamt>45000);
++-------+
+| name  |
++-------+
+| harsh |
+| vedant|
++-------+
+2 rows in set (0.01 sec)
+
+
